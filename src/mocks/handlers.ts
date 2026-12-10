@@ -192,5 +192,24 @@ export const handlers = [
       ]
     )
 
+  }),
+  http.get('/api/games/:game_id/items/:item_id/amountNeededFor', ({ request }) => {
+    const url = new URL(request.url);
+    const ingredientId = url.searchParams.get('ingredient');
+
+    const itemNames: Record<string, string> = {
+      '1': 'Item 1',
+      '2': 'Item 2',
+      '3': 'Item 3',
+      '4': 'Item 4',
+      '5': 'Item 5',
+    };
+
+    const ingredientName = ingredientId ? (itemNames[ingredientId] ?? `Item ${ingredientId}`) : 'Unknown';
+
+    return HttpResponse.json({
+      amount_needed: 100,
+      ingredient: ingredientName,
+    });
   })
 ]
