@@ -3,6 +3,7 @@ import ToolBrowseItem from "./ToolBrowseItems";
 import ToolIngredientsFor from "./ToolIngredientsFor";
 import ToolCraftingGrid from "./ToolCraftingGrid";
 import ToolCraftingPlan from "./ToolCraftingPlan";
+import ToolAmountNeededFor from "./ToolAmountNeededFor"
 
 export const tools: Tool[] = [
   {
@@ -33,4 +34,11 @@ export const tools: Tool[] = [
     long_desc: 'Calculate the ingredients required to craft an item, including leftovers.',
     renderToolContent: ToolCraftingPlan
   },
+  {
+    id: 'amount',
+    name: 'Amount Needed For',
+    description: 'Calculate the required amount of an item',
+    long_desc: 'Calculate the amount of a given item needed to craft one of a certain item.',
+    renderToolContent: ToolAmountNeededFor
+  }
 ];
